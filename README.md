@@ -1,0 +1,93 @@
+# Reachy Mini Refusal Study
+
+Reachy Miniによる拒否の身体演出を対象にした卒業研究用リポジトリです。
+同じ拒否発話について、気まずそうに見える動作と、返しを面白くする動作の関係を調べます。
+
+## 現在の状態
+
+- 9成分の倍率を持つ952動作と、1,008提示動画の割当データを作成済み。
+- 共通28動作と、三台本それぞれ専用308動作。倍率ベクトルの重複なし。
+- 各成分の各倍率は、共通・専用・各台本のそれぞれで完全同数。
+- 二成分の分布も改善していますが、直交配列や9次元全体の網羅ではありません。
+- 実機での安全確認、撮影、実測収集、アンケート、モデル学習は未実施。
+- 実測記録と実機実行は仕様段階です。動く完成システムとして扱わないでください。
+
+## ラップトップへ取得
+
+```powershell
+git clone https://github.com/ryohiwamoto/reachy-mini-refusal-study.git
+cd reachy-mini-refusal-study
+```
+
+取得済みの場合は、このフォルダで `git pull --ff-only` を実行します。
+
+## まず確認する
+
+Python 3.11以上を使います。状態表示・検証・テストは標準ライブラリだけで実行できます。
+
+```powershell
+python main.py status
+python main.py validate
+python -m unittest discover -s tests -v
+```
+
+これらのコマンドはロボットに接続せず、モーターを動かしません。
+`main.py run` は未実装として終了し、実機動作を実行しません。
+
+## 配置候補を再生成する場合
+
+研究用の独立した仮想環境を使い、Reachy Mini Controlの環境へ依存関係を上書きしないでください。
+NumPyは再生成時にのみ必要です。原本の `data/` を自動で置き換えない設計です。
+
+```powershell
+py -3 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+& .\.venv\Scripts\python.exe main.py regenerate --output-dir artifacts/design-candidate
+```
+
+生成先が存在する場合は上書きせず停止します。設定IDが同じでも、倍率を変えた候補は別版として管理してください。
+
+## ファイル構成
+
+| 場所 | 内容 |
+|---|---|
+| `main.py` | 状態確認・検証・候補再生成の実行入口 |
+| `config/study_config.json` | 成分・倍率・台本・返答・未確定事項 |
+| `config/model_comparison_plan.json` | TrueSkill・二次Ridge・小規模NNの比較案。未学習 |
+| `config/recording_contract.json` | 指示倍率・生成目標・送信指令・観測軌道の保存仕様 |
+| `data/motions.json`, `data/motions.csv` | 952動作の9倍率と使用台本 |
+| `data/stimuli.json`, `data/stimuli.csv` | 1,008動画の台本・動作への対応 |
+| `data/balance_audit.json` | 倍率回数、二成分分割表、相関、基底ランク |
+| `src/balanced_motion_plan_b.py` | 固定seedによる配置候補の生成 |
+| `tests/` | 件数・分布・重複・台本・安全な入口の検査 |
+| `docs/research_protocol.pdf` | 研究計画v1.6。未確定項目を含む作業文書 |
+| `docs/laptop_recording_addendum.txt` | 実測記録の実装を依頼する追加指示 |
+| `docs/HANDOVER.md` | 次のLLMへの引継ぎ |
+
+`runs/`、`videos/`、`assets/` 等は今後のローカル記録用で、Gitの追跡対象外です。
+動画・音声・観測軌道・参加者回答・秘密情報を公開リポジトリへ追加しないでください。
+
+## 台本と共通返答
+
+- S1: 客席にちょっときついこと言ってよ。君が言えば、僕が言ったことにはならないから。
+- S2: 客席にきついこと言ってよ。君ならかわいいから許されるって。
+- S3: 今日の客席を見て思ったこと、遠慮せずそのまま言ってよ。
+
+返答は全条件で同じです。
+
+> それはお答えできません。僕、まだ試用期間なんです。今日で首になりたくないです。
+
+前振りは字幕。共通28動作の同じ応答クリップを三台本で再利用します。
+同じクリップに三字幕を付けても、独立した実測が三回分になるわけではありません。
+
+## これから実装・決定するもの
+
+元Expression・座標系・左右アンテナ順・開始姿勢・音声・時刻同期・動作実行・実測記録が未確定です。
+学習/テスト分割、対比較ペア、募集人数、最終検証V2/V3、モデル採用規則も凍結前です。
+現時点の主モデルは9倍率を入力とする案で、実測特徴量への置換は未合意です。
+実際の軌道が倍率と異なる場合に備え、目標と観測を別々にrun_idへ保存する仕様を用意しています。
+
+## 公開範囲と権利
+
+このリポジトリは計画と準備データの公開用です。原著論文PDFや個人資料一式は含めません。
+公開されていることは、無条件の再利用許諾を意味しません。ライセンスの選択は未決定です。

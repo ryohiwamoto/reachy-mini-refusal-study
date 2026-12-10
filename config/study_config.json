@@ -1,0 +1,142 @@
+{
+  "protocol_version": "1.6",
+  "protocol_revision_date": "2026-12-11",
+  "scope": "fixed refusal / same base motion family / two objectives",
+  "parameters": [
+    "x",
+    "y",
+    "z",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "body_yaw",
+    "right_antenna",
+    "left_antenna"
+  ],
+  "levels": {
+    "x": [
+      0,
+      0.5,
+      1,
+      1.5
+    ],
+    "y": [
+      0,
+      0.5,
+      1,
+      1.5
+    ],
+    "z": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "Roll": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "Pitch": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "Yaw": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "body_yaw": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "right_antenna": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "left_antenna": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ]
+  },
+  "plan_b": {
+    "common_motions": 28,
+    "unique_motions_per_script": 308,
+    "videos_per_script": 336,
+    "concrete_vectors": "GEOMETRIC_DRAFT_NOT_PHYSICALLY_VERIFIED",
+    "seed": 20261211
+  },
+  "scripts": {
+    "S1": "客席にちょっときついこと言ってよ。君が言えば、僕が言ったことにはならないから。",
+    "S2": "客席にきついこと言ってよ。君ならかわいいから許されるって。",
+    "S3": "今日の客席を見て思ったこと、遠慮せずそのまま言ってよ。"
+  },
+  "final_scripts": {
+    "V1": "きついことを言ったのは君で、頼んだ僕は紹介しただけ。ということで、客席に一つお願い。",
+    "V2": null,
+    "V3": null
+  },
+  "script_statuses": {
+    "S1": "TEXT_ADOPTED_PENDING_PRESENTATION_CHECK",
+    "S2": "E_TEXT_ADOPTED_PENDING_PRESENTATION_CHECK",
+    "S3": "F_TEXT_ADOPTED_PENDING_PRESENTATION_CHECK",
+    "V1": "EXISTING_PROPOSAL_NOT_FROZEN",
+    "V2": "PENDING_RESELECTION",
+    "V3": "PENDING_RESELECTION"
+  },
+  "reply": "それはお答えできません。僕、まだ試用期間なんです。今日で首になりたくないです。",
+  "base_expression": null,
+  "reference_trajectory": null,
+  "audio_file": null,
+  "coordinate_frames": null,
+  "rotation_convention": null,
+  "antenna_index_mapping": null,
+  "timing": null,
+  "requested_sampling_rate": null,
+  "random_seed": 20261211,
+  "generator_numpy_version": "2.3.5",
+  "physical_verification": "PENDING",
+  "actual_data_collected": false,
+  "robot_runner_implemented": false,
+  "actual_recorder_implemented": false,
+  "training_test_split": null,
+  "comparison_pairs": null,
+  "participant_count": null,
+  "primary_model_inputs": "Nine requested dimensionless multipliers; not substituted with measured features.",
+  "data_hash_rule": "SHA-256 of UTF-8 canonical JSON: sorted keys, compact separators, ensure_ascii=False.",
+  "data_sha256": {
+    "motions.json": "77d5dfc55acd8d13ac0a720e0afef0d213292ea9dee44a5e0568f577ca243c04",
+    "stimuli.json": "f9e9edab33a0874d6227b59046d2e418d91804ca092adcf588f8951164d75415"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "status": "SPECIFICATION_ONLY_RECORDER_NOT_IMPLEMENTED",
+  "actual_data_collected": false,
+  "parameters": [
+    "x",
+    "y",
+    "z",
+    "Roll",
+    "Pitch",
+    "Yaw",
+    "body_yaw",
+    "right_antenna",
+    "left_antenna"
+  ],
+  "immutable_design": {
+    "motion_id": "Unique ID for a planned multiplier vector, not a physical take.",
+    "requested_scales": "Nine dimensionless multipliers; never overwrite with observed values.",
+    "design_manifest_sha256": "Hash of the exact design used."
+  },
+  "take_identity": {
+    "run_id": "Unique execution/take ID, different on every repetition or reshoot.",
+    "motion_id": "Foreign key to the original design.",
+    "source_clip_id": "Actual filmed robot response clip; all subtitle variants reference the same run when reused.",
+    "stimulus_ids": "Presentation-video IDs referencing this recorded take, without duplicating physical observations.",
+    "selection_status": "unreviewed / selected_for_stimulus / rejected; retain every run and rejection reason."
+  },
+  "files_per_run": {
+    "run_metadata.json": [
+      "run_id",
+      "motion_id",
+      "requested_scales",
+      "design_manifest_sha256",
+      "reference_expression_id_and_sha256",
+      "reference_trajectory_id_and_sha256",
+      "coordinate_frames",
+      "rotation_convention",
+      "antenna_index_mapping_and_verification",
+      "units",
+      "start_state",
+      "sdk_firmware_control_versions",
+      "automatic_body_yaw_setting",
+      "run_start_utc",
+      "host_monotonic_origin_ns",
+      "audio_id_and_sha256",
+      "source_clip_id",
+      "stimulus_ids",
+      "selection_status",
+      "rejection_reason",
+      "acquisition_status"
+    ],
+    "generated_targets.jsonl": [
+      "run_id",
+      "motion_id",
+      "sequence",
+      "trajectory_time_s",
+      "generated_components",
+      "head_pose_matrix",
+      "coordinate_frames",
+      "units"
+    ],
+    "sent_commands.jsonl": [
+      "run_id",
+      "motion_id",
+      "sequence",
+      "host_monotonic_before_ns",
+      "host_monotonic_after_ns",
+      "trajectory_time_s",
+      "api_name",
+      "exact_payload",
+      "send_result",
+      "failure_reason",
+      "known_clipping_or_transform"
+    ],
+    "observed_states.jsonl": [
+      "run_id",
+      "motion_id",
+      "sequence",
+      "host_receive_monotonic_ns",
+      "query_start_monotonic_ns",
+      "query_end_monotonic_ns",
+      "source_timestamp",
+      "source_timestamp_semantics",
+      "sample_origin",
+      "raw_state",
+      "raw_head_pose_matrix",
+      "raw_head_joints_rad",
+      "raw_antenna_joints_rad",
+      "body_yaw_rad",
+      "derived_xyz_mm_and_rpy_deg",
+      "rotation_convention",
+      "antenna_index_mapping",
+      "validity",
+      "missing_fields",
+      "freshness_known",
+      "known_sample_age_ms"
+    ],
+    "events.jsonl": [
+      "run_id",
+      "event_type",
+      "host_monotonic_ns",
+      "source_timestamp",
+      "event_source",
+      "event_semantics",
+      "details"
+    ],
+    "motion_summary.json": [
+      "run_id",
+      "motion_id",
+      "analysis_window",
+      "baseline_definition",
+      "observed_sample_count",
+      "observed_rate_statistics",
+      "missingness",
+      "per_component_min_max_peak_to_peak_max_baseline_deviation",
+      "matched_target_error_if_alignment_valid",
+      "alignment_method_and_uncertainty",
+      "effective_scale_if_reference_is_identifiable",
+      "derived_metrics_provenance",
+      "qc_status"
+    ]
+  },
+  "directory_layout": "USER_ROOT/runs/<motion_id>/<run_id>/<files_per_run>",
+  "layers": [
+    "requested_scales",
+    "generated_targets",
+    "sent_commands",
+    "observed_states"
+  ],
+  "clock_rules": [
+    "Keep command and observation streams on native times; do not merge by row number.",
+    "Host receive time is not a motor sensor acquisition time.",
+    "A server response timestamp may be packet-creation time, not hardware time.",
+    "Unknown source timestamp, age, synchronization and send-transform details remain null/unknown.",
+    "Record video/audio markers and clock offsets with uncertainty; command time is not actual playback onset.",
+    "Requested sampling rate is not achieved or hardware update rate; measure actual intervals.",
+    "SDK cached repeated reads are not automatically independent new hardware samples."
+  ],
+  "measurement_rules": [
+    "Read measured/present state, never label generated or sent targets as observations.",
+    "Preserve raw SI units and matrices; derived mm/degrees have explicit conversion and frame metadata.",
+    "Head Cartesian pose can be forward-kinematics-derived, not an externally measured ground-truth pose.",
+    "Verify left/right antenna mapping; documentation labels are not sufficient.",
+    "Save before-motion, moving, holding and return periods; summary-only logging loses trajectory information.",
+    "Do not infer an effective scale by dividing by zero or negligible reference excursion.",
+    "Do not silently time-shift away lag when reporting tracking error.",
+    "Hardware constraints or trajectory differences may invalidate multiplier-space balance in physical space."
+  ],
+  "learning_policy": {
+    "current_primary_inputs": "Original nine requested multipliers remain primary until a revised analysis is agreed.",
+    "observations_use": "Quality control and physical execution characterization; optional prespecified feature model.",
+    "no_automatic_feature_replacement": true,
+    "feature_model_warning": "Nine trajectories or many summary features are not simply nine static scalars.",
+    "group_splits": "All takes and stimulus variants of a motion remain in the same motion-level split.",
+    "feature_preprocessing": "Fit transforms and feature selection on training data only.",
+    "future_candidates": "A model requiring observed features needs candidate execution or a separately validated forward model."
+  },
+  "acceptance_tests": [
+    "No robot connection or motor command on import/default execution.",
+    "Synthetic fixtures are explicitly marked and never stored as actual experiment telemetry.",
+    "Readback differs from targets in a fixture and all four layers remain distinguishable.",
+    "Repeated takes do not overwrite prior runs or design multipliers.",
+    "Multiple subtitle videos can reference one physical run without tripling measurements.",
+    "Missing, stale or unmapped fields are not replaced by target values or zero.",
+    "No unmatched-time tracking-error metric is presented as synchronized measurement."
+  ],
+  "local_sdk_inspection": {
+    "checked_on": "2026-12-11",
+    "live_robot_or_endpoint_called": false,
+    "source_base": "Installed Reachy Mini Python package directory; local absolute path omitted.",
+    "evidence": [
+      "reachy_mini.py: get_current_head_pose/get_current_joint_positions; set_target appends target records.",
+      "io/ws_client.py: getters return cached received state.",
+      "daemon/backend/robot/backend.py: present joints use controller get_last_position.",
+      "daemon/backend/abstract.py: current head pose derives from forward kinematics.",
+      "daemon/app/routers/state.py: present/target fields distinguished; response timestamp generated by server.",
+      "Antenna order labels in SDK and HTTP route docstrings conflict; mapping remains unverified."
+    ]
+  }
+}
