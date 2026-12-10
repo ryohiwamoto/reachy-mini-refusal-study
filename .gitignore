@@ -10,6 +10,7 @@ venv/
 *.pfx
 *.p12
 config/local*.json
+!config/local.example.json
 config/*credentials*
 config/*secret*
 runs/

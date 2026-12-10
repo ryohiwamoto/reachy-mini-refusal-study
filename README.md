@@ -63,9 +63,17 @@ py -3 -m venv .venv
 | `docs/research_protocol.pdf` | 研究計画v1.6。未確定項目を含む作業文書 |
 | `docs/laptop_recording_addendum.txt` | 実測記録の実装を依頼する追加指示 |
 | `docs/HANDOVER.md` | 次のLLMへの引継ぎ |
+| `docs/LAPTOP_IMPLEMENTATION_PROMPT.txt` | このリポジトリ内へ実行・実測記録を実装するための指示書 |
 
 `runs/`、`videos/`、`assets/` 等は今後のローカル記録用で、Gitの追跡対象外です。
 動画・音声・観測軌道・参加者回答・秘密情報を公開リポジトリへ追加しないでください。
+
+## ラップトップのLLMへ渡す指示
+
+[実装用プロンプト](docs/LAPTOP_IMPLEMENTATION_PROMPT.txt)を読ませてください。
+`main.py`を唯一の実行入口とし、内部コード・設定・素材・動画・実行記録はこのフォルダ内へ置く依頼です。
+この文書を追加しただけで実機runや実測記録が実装済みになったわけではありません。
+まず実装とオフラインテストを行い、実機接続・動作・発話・撮影は別途の明示許可後に行います。
 
 ## 台本と共通返答
 
