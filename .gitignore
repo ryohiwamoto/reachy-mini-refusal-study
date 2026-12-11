@@ -27,6 +27,7 @@ artifacts/
 *.mp3
 *.flac
 *.zip
+!downloads/reachy-survey-desktop.zip
 *.tmp
 .DS_Store
 Thumbs.db

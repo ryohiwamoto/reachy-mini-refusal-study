@@ -110,6 +110,8 @@ def main(argv=None):
     survey_sub = survey_parser.add_subparsers(dest='survey_command', required=True)
     survey_sub.add_parser('build', help='Validate the existing draft and build its static preview assets.')
     survey_sub.add_parser('validate', help='Verify the dynamic draft video catalog without collecting responses.')
+    package_parser = survey_sub.add_parser('package', help='Build a survey-only desktop ZIP without videos.')
+    package_parser.add_argument('--output', required=True, type=Path)
     serve_parser = survey_sub.add_parser('serve', help='Run a local draft server; not approved for collection.')
     serve_parser.add_argument('--host', default='127.0.0.1')
     serve_parser.add_argument('--port', type=int, default=8765)
@@ -122,6 +124,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'survey':
+            if args.survey_command == 'package':
+                from src.survey_bundle import build_bundle
+                print(json.dumps(build_bundle(ROOT, args.output), ensure_ascii=False, indent=2))
+                return 0
             if args.survey_command == 'desktop':
                 from src.survey_desktop import launch
                 return launch(ROOT, media_dir=args.media_dir, choose_folder=args.choose_folder,

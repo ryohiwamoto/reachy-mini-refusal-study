@@ -115,6 +115,10 @@ py -3 -m venv .venv
 
 ### 動画があるデスクトップで起動する
 
+**アンケートだけ必要な場合は、[アンケート専用ZIP](https://raw.githubusercontent.com/ryohiwamoto/reachy-mini-refusal-study/main/downloads/reachy-survey-desktop.zip)を取得して「すべて展開」し、`Start-Survey.cmd`を開いてください。**
+動画や学習データ、ロボット制御は含みません。デスクトップの既存動画フォルダを選んで参照します。
+ZIPに含める336件のID一覧は動画対応に必要なもので、撮影済みデータのコピーではありません。
+
 このリポジトリをデスクトップで更新し、`Start-Survey.cmd` をダブルクリックします。
 初回だけ動画フォルダを選ぶと、動画IDを照合し、このPCのブラウザで管理画面を自動で開きます。
 Python 3.11以上が必要です。ランチャーはインストールやロボット接続を行いません。

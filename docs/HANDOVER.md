@@ -2,6 +2,10 @@
 
 ## デスクトップの動画でアンケートを開く
 
+アンケートだけの配布物は `downloads/reachy-survey-desktop.zip` です。公開GitのこのZIPだけを取得し、すべて展開して起動できます。
+`python main.py survey package --output NEW_PATH.zip` でホワイトリストから再作成します。動画・回答・学習用倍率・ロボット制御・PDFは含みません。
+同梱の336件のID一覧は配信用です。既存DBを自動移行する方式ではなく、展開先に新しいローカル状態を作ります。
+
 `Start-Survey.cmd` が `python main.py survey desktop` を実行します。初回に動画フォルダを選び、次回は記憶したフォルダを使います。
 サーバーと管理画面をこのPCで起動します。秘密リンク・SQLite・フォルダ設定・動画対応表はGit対象外の `local/survey/` です。
 フォルダ再選択は `Start-Survey.cmd --choose-folder`。実動画336本は他のPCにあり、この作業環境では未確認です。
