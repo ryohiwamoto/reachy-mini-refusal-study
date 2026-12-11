@@ -559,6 +559,21 @@ class SurveyServerTests(unittest.TestCase):
             self.assertIsNone(self.server.media_path(motion))
             self.assertEqual(self.request('/api/media/' + motion)[0], 401)
 
+    def test_relative_folder_ids_case_and_conflicts(self):
+        self.stop()
+        for motion in ('S1U001', 'S1U002', 'S1U003'):
+            (self.media / f'{motion}.mp4').unlink()
+        for folder, name in (('s1u001/run_01', 'video.mp4'),
+                             ('S1U002', 'S1U003.webm'), ('S1U004', 'other.mp4')):
+            directory = self.media / folder
+            directory.mkdir(parents=True)
+            (directory / name).write_bytes(FAKE_MP4)
+        with self.assertLogs('src.survey_server', level='WARNING'):
+            self.start()
+        self.assertIsNotNone(self.server.media_path('S1U001'))
+        for motion in ('S1U002', 'S1U003', 'S1U004'):
+            self.assertIsNone(self.server.media_path(motion))
+
     def test_missing_or_removed_media_never_accepts_answers(self):
         trial = self.begin()['trials'][0]
         (self.media / f'{trial["motion_b"]}.mp4').unlink()

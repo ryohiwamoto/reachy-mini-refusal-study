@@ -114,9 +114,18 @@ def main(argv=None):
     serve_parser.add_argument('--host', default='127.0.0.1')
     serve_parser.add_argument('--port', type=int, default=8765)
     serve_parser.add_argument('--media-dir', type=Path)
+    desktop_parser = survey_sub.add_parser('desktop', help='Choose desktop videos and open the local draft admin.')
+    desktop_parser.add_argument('--media-dir', type=Path)
+    desktop_parser.add_argument('--choose-folder', action='store_true')
+    desktop_parser.add_argument('--no-browser', action='store_true')
+    desktop_parser.add_argument('--port', type=int)
     args = parser.parse_args(argv)
     try:
         if args.command == 'survey':
+            if args.survey_command == 'desktop':
+                from src.survey_desktop import launch
+                return launch(ROOT, media_dir=args.media_dir, choose_folder=args.choose_folder,
+                              open_browser=not args.no_browser, port=args.port)
             if args.survey_command == 'validate':
                 from src.survey_assets import catalog
                 result = {'valid': True, 'motions': len(catalog(ROOT)), 'assignment_mode': 'dynamic',

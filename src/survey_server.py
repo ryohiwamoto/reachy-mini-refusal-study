@@ -31,7 +31,7 @@ from src import dynamic_allocation
 
 MOTION_IDS = frozenset([f'C{i:02d}' for i in range(1, 29)]
                        + [f'S1U{i:03d}' for i in range(1, 309)])
-MOTION_PATTERN = re.compile(r'(?<![A-Za-z0-9])(C\d{2}|S1U\d{3})(?![A-Za-z0-9])')
+MOTION_PATTERN = re.compile(r'(?<![A-Za-z0-9])(C\d{2}|S1U\d{3})(?![A-Za-z0-9])', re.IGNORECASE)
 MAX_BODY = 16 * 1024
 MEDIA_GRANT_TTL = 60 * 60
 LOG = logging.getLogger(__name__)
@@ -209,10 +209,12 @@ class DraftServer(ThreadingHTTPServer):
             if (path.is_symlink() or not resolved.is_relative_to(self.media_dir)
                     or not path.is_file() or path.stat().st_size == 0):
                 continue
-            matches = set(MOTION_PATTERN.findall(path.stem)) & MOTION_IDS
+            relative = path.relative_to(self.media_dir)
+            matches = {match.upper() for part in (*relative.parts[:-1], path.stem)
+                       for match in MOTION_PATTERN.findall(part)} & MOTION_IDS
             if len(matches) > 1:
                 ambiguous.update(matches)
-                self.media_diagnostics.append(f'Ambiguous motion IDs in filename: {path.name}')
+                self.media_diagnostics.append(f'Ambiguous motion IDs in relative path: {relative}')
             elif matches:
                 candidates[next(iter(matches))].append(path)
         for motion, paths in sorted(candidates.items()):

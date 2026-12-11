@@ -38,9 +38,16 @@
 
 ```powershell
 git pull --ff-only
-python main.py survey build
-python main.py survey serve --media-dir "C:\動画を保存したフォルダ"
+.\Start-Survey.cmd
 ```
+
+初回はWindowsの動画フォルダ選択画面が開きます。選ぶと静的画面を準備し、ローカルサーバーを起動して、管理画面をブラウザで自動表示します。
+起動ウィンドウは開いたままにし、Ctrl+Cで終了します。黒い画面を閉じるとサーバーも止まります。
+フォルダとポートはGit対象外の `local/survey/desktop_settings.json` に記憶します。
+選び直す場合は `.\Start-Survey.cmd --choose-folder`。既定ポートが使用中なら別ポートへ切り替えます。
+Python Launcher、通常のPython、Control付属のPythonの順に探します。環境や依存関係は変更しません。
+明示的な指定も可能です: `python main.py survey desktop --media-dir "C:\動画のフォルダ"`。
+GUIを開かない試験は `--no-browser` を追加します。非Windowsでは `--media-dir` の指定が必要です。
 
 Python 3.11以上の標準ライブラリで起動できます。管理URLは起動時にローカル表示します。
 127.0.0.1:8765はこのPC専用で、遠隔の回答者向けURLではありません。
@@ -50,8 +57,12 @@ Python 3.11以上の標準ライブラリで起動できます。管理URLは起
 ## 動画の接続
 
 実動画はデスクトップ側で接続します。本作業で再生したのは合成動画だけです。
-MP4/WebMの名前に独立したC01やS1U001等があれば対応づけます。
-例はC01.mp4、S1_C01.mp4、S1U001_take1.mp4。同じIDの候補が複数なら未登録にします。
+MP4/WebMのファイル名か、選んだフォルダ内の相対サブフォルダ名に、独立したC01やS1U001等があれば対応づけます。大文字小文字は区別しません。
+例はC01.mp4、S1_C01.mp4、S1U001_take1.mp4、S1U001/run_01/video.mp4です。
+同じIDの候補が複数、またはパスに異なるIDが複数あれば未登録にします。最新テイクを勝手に選びません。
+不足や重複は `local/survey/video_mapping.csv` と `local/survey/video_diagnostics.json` に出力します。
+IDを含まない動画は推測で割り当てません。採用動画だけをID付きで別フォルダへまとめるなどしてから、再起動してください。
+全336件がそろうまで、参加者画面の開始時に準備不足を表示します。登録数はパス対応の検査であり、再生品質の保証ではありません。
 採用テイクとrun_id、台詞・音声・間の一致は本収集前に確認してください。
 プレビューの管理画面ではフォルダかIDとURLのJSON表を選べます。
 ローカルファイルはアップロードせず、その画面で参照します。再読込後はフォルダの再選択が必要です。

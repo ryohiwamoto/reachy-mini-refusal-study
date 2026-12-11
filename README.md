@@ -113,6 +113,24 @@ py -3 -m venv .venv
 
 ## アンケートのドラフト
 
+### 動画があるデスクトップで起動する
+
+このリポジトリをデスクトップで更新し、`Start-Survey.cmd` をダブルクリックします。
+初回だけ動画フォルダを選ぶと、動画IDを照合し、このPCのブラウザで管理画面を自動で開きます。
+Python 3.11以上が必要です。ランチャーはインストールやロボット接続を行いません。
+
+```powershell
+git pull --ff-only
+.\Start-Survey.cmd
+```
+
+管理画面で「利用可能：336 / 336 動画」を確認してください。動画はコピー・アップロードしません。
+フォルダは `local/survey/desktop_settings.json` に記憶し、次回は選択不要です。
+不足・複数テイク・ID不明の確認には `local/survey/video_mapping.csv` と `video_diagnostics.json` を使います。
+フォルダを選び直す場合は `.\Start-Survey.cmd --choose-folder`。終了は起動した黒い画面で Ctrl+C です。
+起動中はその画面を閉じないでください。既存のポートが使用中なら別のポートを選びます。
+ローカルの管理リンク・参加者リンク・回答は公開Gitへ入れません。
+
 [非公開プレビュー](https://reachy-refusal-pair-study-draft.cheekypheasant128.chatgpt.site)は画面確認用で、回答はブラウザ内保存です。
 実動画はデスクトップで接続します。共有保存にはローカル版サーバーを使います。
 
