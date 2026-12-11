@@ -1,5 +1,5 @@
 {
-  "protocol_version": "1.6",
+  "protocol_version": "1.7",
   "protocol_revision_date": "2026-12-11",
   "scope": "fixed refusal / same base motion family / two objectives",
   "parameters": [
@@ -133,6 +133,56 @@
   "training_test_split": null,
   "comparison_pairs": null,
   "participant_count": null,
+  "survey": {
+    "status": "RESPONSE_FORMAT_ADOPTED_ALLOCATION_PENDING",
+    "response_format": "four_option_forced_pairwise_choice",
+    "questions": {
+      "H": "最後のロボットの返しは、どちらの動画の方が面白いと感じましたか？",
+      "E": "どちらの動画のロボットが、より気まずそうに見えましたか？"
+    },
+    "option_order": [
+      "A_strong",
+      "A_slight",
+      "B_slight",
+      "B_strong"
+    ],
+    "labels": {
+      "H": [
+        "Aの方がかなり面白い",
+        "Aの方がわずかに面白い",
+        "Bの方がわずかに面白い",
+        "Bの方がかなり面白い"
+      ],
+      "E": [
+        "Aの方がかなり気まずそうに見える",
+        "Aの方がわずかに気まずそうに見える",
+        "Bの方がわずかに気まずそうに見える",
+        "Bの方がかなり気まずそうに見える"
+      ]
+    },
+    "binary_mapping": {
+      "A_strong": "A",
+      "A_slight": "A",
+      "B_slight": "B",
+      "B_strong": "B"
+    },
+    "strength_mapping": {
+      "A_strong": "strong",
+      "A_slight": "slight",
+      "B_slight": "slight",
+      "B_strong": "strong"
+    },
+    "strength_meaning": "Perceived size of the difference, not confidence or interval-scale scores.",
+    "strength_used_in_primary_training": false,
+    "updates_per_valid_judgment": 1,
+    "trueskill_draw_probability": 0.0,
+    "pipeline": "raw four-option answer -> binary winner -> TrueSkill mu -> quadratic Ridge / small NN",
+    "regression_teacher": "Training-only TrueSkill mu, not raw binary labels as ordinary regression targets.",
+    "invalid_response": "No winner; record reason and exclude from teacher update; never fill a target or a tie.",
+    "panel_design_current": "Separate E/H panels; a same-person H3+E3 scheme is a budget scenario, not yet adopted.",
+    "allocation_frozen": false
+  },
+  "user_reported_filming": "Common 28 plus S1 unique 308 complete; files and telemetry not independently inspected.",
   "primary_model_inputs": "Nine requested dimensionless multipliers; not substituted with measured features.",
   "data_hash_rule": "SHA-256 of UTF-8 canonical JSON: sorted keys, compact separators, ensure_ascii=False.",
   "data_sha256": {

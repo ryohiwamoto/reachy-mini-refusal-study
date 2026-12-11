@@ -9,7 +9,8 @@ Reachy Miniによる拒否の身体演出を対象にした卒業研究用リポ
 - 共通28動作と、三台本それぞれ専用308動作。倍率ベクトルの重複なし。
 - 各成分の各倍率は、共通・専用・各台本のそれぞれで完全同数。
 - 二成分の分布も改善していますが、直交配列や9次元全体の網羅ではありません。
-- 実機での安全確認、撮影、実測収集、アンケート、モデル学習は未実施。
+- 利用者は共通28動作とS1専用308動作の撮影完了を報告。こちらでは動画・実測を未検証です。
+- アンケートとモデル学習は未実施。準備コードによる実機確認・収集は行っていません。
 - 実測記録と実機実行は仕様段階です。動く完成システムとして扱わないでください。
 
 ## ラップトップへ取得
@@ -54,13 +55,17 @@ py -3 -m venv .venv
 | `main.py` | 状態確認・検証・候補再生成の実行入口 |
 | `config/study_config.json` | 成分・倍率・台本・返答・未確定事項 |
 | `config/model_comparison_plan.json` | TrueSkill・二次Ridge・小規模NNの比較案。未学習 |
+| `config/survey_config.json` | 採用済みの4択、勝敗への変換、強さを主学習へ使わない規則 |
+| `config/pair_selection_policy.json` | 台本1の比較ペアの選定案。実ペア未生成 |
+| `config/s1_budget_scenarios.json` | 20人・各回H3/E3の比較数の算数例。十分性の保証ではない |
 | `config/recording_contract.json` | 指示倍率・生成目標・送信指令・観測軌道の保存仕様 |
 | `data/motions.json`, `data/motions.csv` | 952動作の9倍率と使用台本 |
 | `data/stimuli.json`, `data/stimuli.csv` | 1,008動画の台本・動作への対応 |
 | `data/balance_audit.json` | 倍率回数、二成分分割表、相関、基底ランク |
 | `src/balanced_motion_plan_b.py` | 固定seedによる配置候補の生成 |
 | `tests/` | 件数・分布・重複・台本・安全な入口の検査 |
-| `docs/research_protocol.pdf` | 研究計画v1.6。未確定項目を含む作業文書 |
+| `docs/research_protocol.pdf` | 研究計画v1.7。未確定項目を含む作業文書 |
+| `docs/survey_pair_sampling.md` | 回答形式・ペア選定案・20人の反復回答の見積もり |
 | `docs/laptop_recording_addendum.txt` | 実測記録の実装を依頼する追加指示 |
 | `docs/HANDOVER.md` | 次のLLMへの引継ぎ |
 | `docs/LAPTOP_IMPLEMENTATION_PROMPT.txt` | このリポジトリ内へ実行・実測記録を実装するための指示書 |
@@ -94,6 +99,12 @@ py -3 -m venv .venv
 学習/テスト分割、対比較ペア、募集人数、最終検証V2/V3、モデル採用規則も凍結前です。
 現時点の主モデルは9倍率を入力とする案で、実測特徴量への置換は未合意です。
 実際の軌道が倍率と異なる場合に備え、目標と観測を別々にrun_idへ保存する仕様を用意しています。
+
+回答は4択を保存し、A側2択をA勝ち、B側2択をB勝ちへ変換します。
+差の強さは主学習の重みへ使わず、一回答をTrueSkillの一更新とします。
+回帰とNNの教師は学習側だけのTrueSkill muです。勝敗を通常回帰の点数へ直接置き換えません。
+同じ20人がH/Eを各3組ずつ反復評価する方式は、現在は規模の見積もり用です。
+従来のE/H別群からの正式変更、総回答回数、配布用ペアはまだ確定していません。
 
 ## 公開範囲と権利
 

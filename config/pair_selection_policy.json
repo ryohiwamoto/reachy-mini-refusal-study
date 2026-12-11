@@ -1,0 +1,24 @@
+{
+  "version": "1.7",
+  "status": "PROPOSAL_NOT_FROZEN_NO_PAIRS_GENERATED",
+  "initial_scope": "User reports filming common 28 + S1 unique 308 = 336 S1 clips; files and telemetry unverified.",
+  "algorithm_proposal": "Seeded round-robin subset, then connectivity and difference-diversity checks.",
+  "motion_count": 336,
+  "possible_unordered_pairs": 56280,
+  "pairs_per_full_round": 168,
+  "rounds_selected": null,
+  "unique_pairs": null,
+  "judgments_per_pair": null,
+  "participants": null,
+  "comparisons_per_person": null,
+  "allocated_pairs": [],
+  "requirements": [
+    "No self-comparison; reversed A/B order is the same unordered pair.",
+    "Balance each motion exposure and distinct opponents; mix difference magnitudes and directions.",
+    "Verify connected graph, including training-only graph after all held-out edges are removed.",
+    "Avoid a participant seeing the same clip or pair unnecessarily; retain planned cross-person repeats.",
+    "Separate pair-count diversity from the number of independent raters per pair.",
+    "Clip duplicates and parameter distance must be checked against actual trajectories/appearance.",
+    "Freeze split, pairs, presentation order and budgets before collecting confirmatory responses."
+  ]
+}

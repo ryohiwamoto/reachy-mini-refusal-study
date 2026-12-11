@@ -12908,7 +12908,7 @@
     "Physical exclusions require redesign and repeated balance audit.",
     "No participant comparisons, graph connectivity, or split is generated."
   ],
-  "version": "1.6",
+  "version": "1.7",
   "status": "GEOMETRIC_DRAFT_NOT_FROZEN",
   "levels": {
     "x": [

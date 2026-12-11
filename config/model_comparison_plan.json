@@ -1,14 +1,14 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "status": "PROPOSAL_NOT_FROZEN_NOT_FITTED",
-  "measurement": "stage1_pairwise; stage2_absolute_1_to_7",
+  "measurement": "stage1 four-option raw choice -> binary outcome; stage2 absolute 1 to 7",
   "teacher": {
     "type": "TrueSkill",
     "mu": 25,
     "sigma": 8.333333333333334,
     "beta": 4.166666666666667,
     "tau": 0,
-    "draw_probability": 0.1,
+    "draw_probability": 0.0,
     "input_order_seed": 20261203,
     "order_sensitivity_seeds": [
       0,
@@ -73,16 +73,16 @@
       ]
     }
   },
-  "primary_metric": "mean raw held-out 3-outcome natural-log loss; equal script and objective weighting",
+  "primary_metric": "mean raw held-out binary natural-log loss; equal objective and applicable script weighting",
   "secondary_metrics": [
-    "multiclass_Brier_sum",
+    "binary_Brier_scalar_mean_pA_minus_y_squared",
     "calibration",
     "seed_stability",
     "training_and_prediction_time"
   ],
   "common_family_for_E_H": true,
   "adoption_rule": "NN iff Lquad-LNN > tolerance; otherwise Ridge by operational parsimony, not proof of equivalence",
-  "adoption_tolerance_example_not_validated": 0.02,
+  "adoption_tolerance_example_not_validated": null,
   "final_evaluation": "only two candidates from adopted common family; not all four",
   "candidate_step": null,
   "bootstrap_trueskill": null,
@@ -194,5 +194,20 @@
   },
   "discrete_space_count": 13176688,
   "optimizer_status": "PENDING_DISCRETE_OR_CONTINUOUS_AND_COMPUTE_BUDGET",
-  "pooled_script_assumption": "relative_preferences_approximately_shared; diagnose_with_common_motion_pairs"
+  "pooled_script_assumption": "relative_preferences_approximately_shared; diagnose_with_common_motion_pairs",
+  "raw_response_options": [
+    "A_strong",
+    "A_slight",
+    "B_slight",
+    "B_strong"
+  ],
+  "binary_mapping": {
+    "A_strong": "A",
+    "A_slight": "A",
+    "B_slight": "B",
+    "B_strong": "B"
+  },
+  "strength_used_in_primary_training": false,
+  "regression_teacher": "Training-only TrueSkill mu, not raw binary labels as ordinary regression targets.",
+  "adoption_tolerance_old_ternary_example_not_applicable": 0.02
 }

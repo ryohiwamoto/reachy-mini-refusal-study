@@ -1,0 +1,94 @@
+{
+  "version": "1.7",
+  "note": "型の定義のみ。実回答・実測データはない。",
+  "stage1": {
+    "type": "pairwise",
+    "required": [
+      "participant_id",
+      "stage",
+      "panel",
+      "allocation_slot",
+      "pair_id",
+      "script_id",
+      "motion_a",
+      "motion_b",
+      "stimulus_a",
+      "stimulus_b",
+      "position",
+      "session_id",
+      "session_index",
+      "raw_choice"
+    ],
+    "technical_failure": "raw_choice null plus technical_issue; no winner and no teacher update",
+    "derived": [
+      "binary_choice",
+      "perceived_strength",
+      "winning_motion_id",
+      "losing_motion_id"
+    ],
+    "raw_choice": {
+      "type": "string",
+      "enum": [
+        "A_strong",
+        "A_slight",
+        "B_slight",
+        "B_strong"
+      ]
+    },
+    "binary_choice": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "binary_mapping": {
+      "A_strong": "A",
+      "A_slight": "A",
+      "B_slight": "B",
+      "B_strong": "B"
+    },
+    "strength_used_in_primary_training": false
+  },
+  "stage2": {
+    "type": "single_video_absolute",
+    "required": [
+      "participant_id",
+      "stage",
+      "allocation_slot",
+      "script_id",
+      "stimulus_id",
+      "position",
+      "method",
+      "H",
+      "E"
+    ],
+    "rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+    },
+    "rosas": [
+      "compassionate",
+      "sociable",
+      "competent",
+      "reliable",
+      "scary",
+      "awkward"
+    ]
+  },
+  "optional": [
+    "response_ms",
+    "video_a_completed",
+    "video_b_completed",
+    "video_completed",
+    "replay_count_a",
+    "replay_count_b",
+    "technical_issue",
+    "optional_comment",
+    "exclusion_code"
+  ],
+  "privacy": "個人情報の対応表は別保管。",
+  "motion_id_pattern": "C01-C28; S1U001-S1U308; S2U001-S2U308; S3U001-S3U308",
+  "allocation_status": "pending redesign"
+}

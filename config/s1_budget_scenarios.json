@@ -1,0 +1,88 @@
+{
+  "version": "1.7",
+  "status": "ARITHMETIC_EXAMPLES_NOT_APPROVED_NOT_POWER_ANALYSIS",
+  "assumptions": {
+    "participants": 20,
+    "H_comparisons_per_questionnaire": 3,
+    "E_comparisons_per_questionnaire": 3,
+    "videos_per_comparison": 2,
+    "motion_count": 336,
+    "same_people_both_objectives": true
+  },
+  "independent_participant_count": 20,
+  "rows": [
+    {
+      "questionnaires_per_person": 3,
+      "comparisons_per_objective": 180,
+      "total_comparisons": 360,
+      "average_motion_appearances_per_objective": 1.0714285714285714,
+      "comparisons_per_person": 18,
+      "maximum_clip_presentations_per_person": 36
+    },
+    {
+      "questionnaires_per_person": 6,
+      "comparisons_per_objective": 360,
+      "total_comparisons": 720,
+      "average_motion_appearances_per_objective": 2.142857142857143,
+      "comparisons_per_person": 36,
+      "maximum_clip_presentations_per_person": 72
+    },
+    {
+      "questionnaires_per_person": 12,
+      "comparisons_per_objective": 720,
+      "total_comparisons": 1440,
+      "average_motion_appearances_per_objective": 4.285714285714286,
+      "comparisons_per_person": 72,
+      "maximum_clip_presentations_per_person": 144
+    },
+    {
+      "questionnaires_per_person": 20,
+      "comparisons_per_objective": 1200,
+      "total_comparisons": 2400,
+      "average_motion_appearances_per_objective": 7.142857142857143,
+      "comparisons_per_person": 120,
+      "maximum_clip_presentations_per_person": 240
+    },
+    {
+      "questionnaires_per_person": 24,
+      "comparisons_per_objective": 1440,
+      "total_comparisons": 2880,
+      "average_motion_appearances_per_objective": 8.571428571428571,
+      "comparisons_per_person": 144,
+      "maximum_clip_presentations_per_person": 288
+    },
+    {
+      "questionnaires_per_person": 34,
+      "comparisons_per_objective": 2040,
+      "total_comparisons": 4080,
+      "average_motion_appearances_per_objective": 12.142857142857142,
+      "comparisons_per_person": 204,
+      "maximum_clip_presentations_per_person": 408
+    },
+    {
+      "questionnaires_per_person": 68,
+      "comparisons_per_objective": 4080,
+      "total_comparisons": 8160,
+      "average_motion_appearances_per_objective": 24.285714285714285,
+      "comparisons_per_person": 408,
+      "maximum_clip_presentations_per_person": 816
+    }
+  ],
+  "distinct_opponent_examples": [
+    {
+      "opponents_per_motion": 4,
+      "unique_pairs": 672,
+      "raters_per_pair": 3,
+      "judgments_per_objective": 2016,
+      "minimum_questionnaires_per_person_arithmetic": 34
+    },
+    {
+      "opponents_per_motion": 8,
+      "unique_pairs": 1344,
+      "raters_per_pair": 3,
+      "judgments_per_objective": 4032,
+      "minimum_questionnaires_per_person_arithmetic": 68
+    }
+  ],
+  "warning": "Same twenty people repeated more often do not become more independent participants; habituation and carryover need checks."
+}
