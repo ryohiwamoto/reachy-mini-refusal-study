@@ -1,5 +1,5 @@
 {
-  "version": "1.7",
+  "version": "1.9",
   "status": "PROPOSAL_NOT_FROZEN_NOT_FITTED",
   "measurement": "stage1 four-option raw choice -> binary outcome; stage2 absolute 1 to 7",
   "teacher": {
@@ -209,5 +209,6 @@
   },
   "strength_used_in_primary_training": false,
   "regression_teacher": "Training-only TrueSkill mu, not raw binary labels as ordinary regression targets.",
+  "s1_sampling": "Dynamic history-aware exposure balancing; no fixed schedule, no learned model or frozen split.",
   "adoption_tolerance_old_ternary_example_not_applicable": 0.02
 }

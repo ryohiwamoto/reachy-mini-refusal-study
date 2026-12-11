@@ -56,7 +56,7 @@ py -3 -m venv .venv
 | `config/study_config.json` | 成分・倍率・台本・返答・未確定事項 |
 | `config/model_comparison_plan.json` | TrueSkill・二次Ridge・小規模NNの比較案。未学習 |
 | `config/survey_config.json` | 採用済みの4択、勝敗への変換、強さを主学習へ使わない規則 |
-| `config/pair_selection_policy.json` | 台本1の比較ペアの選定案。実ペア未生成 |
+| `config/pair_selection_policy.json` | 台本1の生成済みドラフト割当の概要。本収集前 |
 | `config/s1_budget_scenarios.json` | 20人・各回H3/E3の比較数の算数例。十分性の保証ではない |
 | `config/recording_contract.json` | 指示倍率・生成目標・送信指令・観測軌道の保存仕様 |
 | `data/motions.json`, `data/motions.csv` | 952動作の9倍率と使用台本 |
@@ -64,7 +64,10 @@ py -3 -m venv .venv
 | `data/balance_audit.json` | 倍率回数、二成分分割表、相関、基底ランク |
 | `src/balanced_motion_plan_b.py` | 固定seedによる配置候補の生成 |
 | `tests/` | 件数・分布・重複・台本・安全な入口の検査 |
-| `docs/research_protocol.pdf` | 研究計画v1.7。未確定項目を含む作業文書 |
+| `docs/research_protocol.pdf` | 研究計画v1.9。動的割当と表題説明を反映 |
+| `src/dynamic_allocation.py`, `survey_site/allocator.js` | 現行の履歴・登場数に基づく次の6比較の選定 |
+| `survey_site/` | 比較画面・管理画面のソース。実動画は含まない |
+| `src/survey_server.py`, `docs/SURVEY_DRAFT.md` | 専用リンクとSQLite保存のローカル試作版・起動手順 |
 | `docs/survey_pair_sampling.md` | 回答形式・ペア選定案・20人の反復回答の見積もり |
 | `docs/laptop_recording_addendum.txt` | 実測記録の実装を依頼する追加指示 |
 | `docs/HANDOVER.md` | 次のLLMへの引継ぎ |
@@ -103,8 +106,24 @@ py -3 -m venv .venv
 回答は4択を保存し、A側2択をA勝ち、B側2択をB勝ちへ変換します。
 差の強さは主学習の重みへ使わず、一回答をTrueSkillの一更新とします。
 回帰とNNの教師は学習側だけのTrueSkill muです。勝敗を通常回帰の点数へ直接置き換えません。
-同じ20人がH/Eを各3組ずつ反復評価する方式は、現在は規模の見積もり用です。
-従来のE/H別群からの正式変更、総回答回数、配布用ペアはまだ確定していません。
+同じ人が各回H3/E3を評価し、開始時に履歴と登場数から次の6比較を選びます。
+14回に固定した表や回数上限は使いません。同一人の過去ペアを除外し、低登場動画を優先します。
+未完了の予約と回答済みを別集計します。完了数の完全均等や必要標本数の十分性は保証しません。
+実配布・本収集・停止規則・学習/検証分割は未承認です。
+
+## アンケートのドラフト
+
+[非公開プレビュー](https://reachy-refusal-pair-study-draft.cheekypheasant128.chatgpt.site)は画面確認用で、回答はブラウザ内保存です。
+実動画はデスクトップで接続します。共有保存にはローカル版サーバーを使います。
+
+```powershell
+python main.py survey build
+python main.py survey serve --media-dir "C:\動画を保存したフォルダ"
+```
+
+起動時に表示される管理リンクから、20枠の参加者リンクを確認できます。
+既定はこのPCだけで使う127.0.0.1です。インターネット向けの配布URLではありません。
+両版とも本収集前のドラフトで、試験回答を学習データへ混ぜません。詳細は[起動・配布前の確認](docs/SURVEY_DRAFT.md)。
 
 ## 公開範囲と権利
 

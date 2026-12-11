@@ -30,3 +30,13 @@ artifacts/
 *.tmp
 .DS_Store
 Thumbs.db
+local/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.sqlite-*
+*.webm
+survey_site/schedule.json
+survey_site/audit.json
+survey_site/study.json
+survey_site/catalog.json

@@ -1,13 +1,11 @@
 {
-  "version": "1.7",
+  "version": "1.9",
   "note": "型の定義のみ。実回答・実測データはない。",
   "stage1": {
     "type": "pairwise",
     "required": [
       "participant_id",
       "stage",
-      "panel",
-      "allocation_slot",
       "pair_id",
       "script_id",
       "motion_a",
@@ -17,7 +15,8 @@
       "position",
       "session_id",
       "session_index",
-      "raw_choice"
+      "raw_choice",
+      "objective"
     ],
     "technical_failure": "raw_choice null plus technical_issue; no winner and no teacher update",
     "derived": [
@@ -48,7 +47,14 @@
       "B_slight": "B",
       "B_strong": "B"
     },
-    "strength_used_in_primary_training": false
+    "strength_used_in_primary_training": false,
+    "objective": {
+      "type": "string",
+      "enum": [
+        "H",
+        "E"
+      ]
+    }
   },
   "stage2": {
     "type": "single_video_absolute",

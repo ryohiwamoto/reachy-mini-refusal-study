@@ -28,7 +28,7 @@ SURVEY = {
     'pipeline': 'raw four-option answer -> binary winner -> TrueSkill mu -> quadratic Ridge / small NN',
     'regression_teacher': 'Training-only TrueSkill mu, not raw binary labels as ordinary regression targets.',
     'invalid_response': 'No winner; record reason and exclude from teacher update; never fill a target or a tie.',
-    'panel_design_current': 'Separate E/H panels; a same-person H3+E3 scheme is a budget scenario, not yet adopted.',
+    'panel_design_current': 'Same-person H3/E3 blocks; next-six dynamic assignment uses history and exposure counts, no fixed fourteen-session limit.',
     'allocation_frozen': False,
 }
 

@@ -1,5 +1,5 @@
 {
-  "protocol_version": "1.7",
+  "protocol_version": "1.9",
   "protocol_revision_date": "2026-12-11",
   "scope": "fixed refusal / same base motion family / two objectives",
   "parameters": [
@@ -179,10 +179,13 @@
     "pipeline": "raw four-option answer -> binary winner -> TrueSkill mu -> quadratic Ridge / small NN",
     "regression_teacher": "Training-only TrueSkill mu, not raw binary labels as ordinary regression targets.",
     "invalid_response": "No winner; record reason and exclude from teacher update; never fill a target or a tie.",
-    "panel_design_current": "Separate E/H panels; a same-person H3+E3 scheme is a budget scenario, not yet adopted.",
+    "panel_design_current": "Same-person H3/E3 blocks; next-six dynamic assignment uses history and exposure counts, no fixed fourteen-session limit.",
     "allocation_frozen": false
   },
   "user_reported_filming": "Common 28 plus S1 unique 308 complete; files and telemetry not independently inspected.",
+  "assignment_mode": "dynamic",
+  "survey_server_implemented": true,
+  "survey_collection_ready": false,
   "primary_model_inputs": "Nine requested dimensionless multipliers; not substituted with measured features.",
   "data_hash_rule": "SHA-256 of UTF-8 canonical JSON: sorted keys, compact separators, ensure_ascii=False.",
   "data_sha256": {

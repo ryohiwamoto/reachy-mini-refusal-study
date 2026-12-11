@@ -14,8 +14,10 @@ class ChoiceTests(unittest.TestCase):
         self.assertEqual(survey['binary_mapping'], SURVEY['binary_mapping'])
         self.assertEqual(model['raw_response_options'], SURVEY['option_order'])
         self.assertEqual(model['teacher']['draw_probability'], 0)
-        self.assertEqual(policy['allocated_pairs'], [])
-        self.assertIsNone(policy['participants'])
+        self.assertEqual(policy['assignment_mode'], 'dynamic')
+        self.assertIsNone(policy['allocated_pairs_file'])
+        self.assertIsNone(policy['sessions_per_slot'])
+        self.assertFalse(policy['allocation_frozen'])
         self.assertFalse(survey['allocation_frozen'])
         for row in budget['rows']:
             k = row['questionnaires_per_person']

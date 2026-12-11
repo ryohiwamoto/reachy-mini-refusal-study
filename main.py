@@ -106,8 +106,41 @@ def main(argv=None):
     sub.add_parser('run', help='Not implemented. Does not connect to a robot.')
     regenerate_parser = sub.add_parser('regenerate')
     regenerate_parser.add_argument('--output-dir', required=True)
+    survey_parser = sub.add_parser('survey', help='Offline allocation and draft survey; never robot control.')
+    survey_sub = survey_parser.add_subparsers(dest='survey_command', required=True)
+    survey_sub.add_parser('build', help='Validate the existing draft and build its static preview assets.')
+    survey_sub.add_parser('validate', help='Verify the dynamic draft video catalog without collecting responses.')
+    serve_parser = survey_sub.add_parser('serve', help='Run a local draft server; not approved for collection.')
+    serve_parser.add_argument('--host', default='127.0.0.1')
+    serve_parser.add_argument('--port', type=int, default=8765)
+    serve_parser.add_argument('--media-dir', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'survey':
+            if args.survey_command == 'validate':
+                from src.survey_assets import catalog
+                result = {'valid': True, 'motions': len(catalog(ROOT)), 'assignment_mode': 'dynamic',
+                          'fixed_session_limit': None, 'collection_ready': False}
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return 0
+            from src.survey_assets import build
+            result = build(ROOT)
+            if args.survey_command == 'build':
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return 0
+            from src.survey_server import make_server
+            server = make_server(ROOT, host=args.host, port=args.port, media_dir=args.media_dir)
+            host, port = server.server_address[:2]
+            print('DRAFT ONLY: not approved for research collection.', flush=True)
+            print(f'Local admin: http://{host}:{port}/#/admin/{server.admin_token}', flush=True)
+            print('Tokens and draft responses stay in ignored local/survey/. Ctrl+C stops the server.', flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                server.server_close()
+            return 0
         if args.command == 'run':
             print('Robot execution and telemetry recording are NOT IMPLEMENTED. No connection or motion was attempted.', file=sys.stderr)
             return 2
